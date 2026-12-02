@@ -151,9 +151,9 @@ useEffect(() => {
     STUDY TIME
   </p>
 
-  <div className="mt-2 text-8xl font-mono font-bold tracking-tight">
-    {formatTime(elapsedTime)}
-  </div>
+  <div className="mt-2 text-6xl sm:text-8xl font-mono font-bold tracking-tight">
+  {formatTime(elapsedTime)}
+</div>
 </div>
 
 {passedCheckpoint && (
