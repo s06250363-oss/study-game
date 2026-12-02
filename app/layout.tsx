@@ -15,11 +15,15 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "STUDY RUN",
   description: "勉強した時間だけ、旅が進む。",
+  openGraph: {
+    title: "STUDY RUN",
+    description: "勉強した時間だけ、旅が進む。",
+  },
 };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="ja"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
