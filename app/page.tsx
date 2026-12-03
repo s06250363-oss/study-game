@@ -1,20 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
+import { useEffect, useRef, useState } from "react";
 const SET_TIME = 30 * 60;
 
 const checkpoints = [
-  { distance: 5, name: "東京スカイツリー" },
-  { distance: 10, name: "東京ディズニーリゾート付近" },
-  { distance: 15, name: "羽田空港" },
-  { distance: 20, name: "川崎付近" },
+  { distance: 5, name: "東京タワー" },
+  { distance: 15, name: "品川" },
   { distance: 30, name: "横浜" },
-  { distance: 40, name: "千葉" },
-  { distance: 50, name: "成田方面" },
-  { distance: 100, name: "富士山" },
-  { distance: 150, name: "静岡" },
-  { distance: 300, name: "仙台" },
+  { distance: 55, name: "小田原" },
+  { distance: 85, name: "箱根" },
+  { distance: 125, name: "静岡" },
+  { distance: 180, name: "浜松" },
+  { distance: 250, name: "名古屋" },
+  { distance: 320, name: "京都" },
   { distance: 400, name: "大阪" },
 ];
 
@@ -25,6 +23,7 @@ export default function Home() {
   const [finishedTime, setFinishedTime] = useState<number | null>(null);
   const [totalDistance, setTotalDistance] = useState(0);
   const [passedCheckpoint, setPassedCheckpoint] = useState<string | null>(null);
+  const [isDistanceLoaded, setIsDistanceLoaded] = useState(false);
 
   useEffect(() => {
     if (!isStudying) return;
@@ -42,6 +41,8 @@ export default function Home() {
   if (savedDistance) {
     setTotalDistance(Number(savedDistance));
   }
+
+  setIsDistanceLoaded(true);
 }, []);
 
   const handleStart = () => {
@@ -97,25 +98,40 @@ export default function Home() {
   // 今回の勉強で到達した累計距離
 const currentTotalDistance = totalDistance + distance;
 
+const previousTotalDistance = useRef<number | null>(null);
+const checkpointTimer = useRef<NodeJS.Timeout | null>(null);
+
 useEffect(() => {
+  if (!isDistanceLoaded) return;
+
+  if (previousTotalDistance.current === null) {
+    previousTotalDistance.current = currentTotalDistance;
+    return;
+  }
+
   const passed = checkpoints
     .filter(
       (checkpoint) =>
-        totalDistance < checkpoint.distance &&
+        previousTotalDistance.current! < checkpoint.distance &&
         currentTotalDistance >= checkpoint.distance
     )
     .pop();
 
+  previousTotalDistance.current = currentTotalDistance;
+
   if (passed) {
-    setPassedCheckpoint(passed.name);
+  setPassedCheckpoint(passed.name);
 
-    const timer = setTimeout(() => {
-      setPassedCheckpoint(null);
-    }, 2000);
-
-    return () => clearTimeout(timer);
+  if (checkpointTimer.current) {
+    clearTimeout(checkpointTimer.current);
   }
-}, [currentTotalDistance, totalDistance]);
+
+  checkpointTimer.current = setTimeout(() => {
+    setPassedCheckpoint(null);
+    checkpointTimer.current = null;
+  }, 2000);
+}
+}, [currentTotalDistance, isDistanceLoaded]);
 
     // 現在到達しているチェックポイント
   const currentCheckpoint = checkpoints.filter(
