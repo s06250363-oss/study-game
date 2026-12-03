@@ -98,11 +98,13 @@ export default function Home() {
 const currentTotalDistance = totalDistance + distance;
 
 useEffect(() => {
-  const passed = checkpoints.find(
-    (checkpoint) =>
-      totalDistance < checkpoint.distance &&
-      currentTotalDistance >= checkpoint.distance
-  );
+  const passed = checkpoints
+    .filter(
+      (checkpoint) =>
+        totalDistance < checkpoint.distance &&
+        currentTotalDistance >= checkpoint.distance
+    )
+    .pop();
 
   if (passed) {
     setPassedCheckpoint(passed.name);
