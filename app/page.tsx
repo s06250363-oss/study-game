@@ -4,16 +4,17 @@ import { useEffect, useRef, useState } from "react";
 const SET_TIME = 30 * 60;
 
 const checkpoints = [
-  { distance: 5, name: "東京タワー" },
-  { distance: 15, name: "品川" },
+  { distance: 7, name: "品川" },
   { distance: 30, name: "横浜" },
-  { distance: 55, name: "小田原" },
-  { distance: 85, name: "箱根" },
-  { distance: 125, name: "静岡" },
-  { distance: 180, name: "浜松" },
-  { distance: 250, name: "名古屋" },
-  { distance: 320, name: "京都" },
-  { distance: 400, name: "大阪" },
+  { distance: 70, name: "小田原" },
+  { distance: 115, name: "熱海" },
+  { distance: 165, name: "富士" },
+  { distance: 220, name: "浜松" },
+  { distance: 280, name: "豊橋" },
+  { distance: 345, name: "名古屋" },
+  { distance: 415, name: "岐阜" },
+  { distance: 490, name: "米原" },
+  { distance: 570, name: "大阪" },
 ];
 
 export default function Home() {
